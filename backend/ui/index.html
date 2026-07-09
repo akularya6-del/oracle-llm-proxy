@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORACLE V3.0 — Evidence Market Engine</title>
+  <meta name="description" content="ORACLE V3.0 — Multi-model AI debate and evidence market engine with real-time Bayesian claim tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="3" fill="#fff"/>
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="#fff" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#fff" stroke-width="1.5" opacity="0.4"/>
+        </svg>
+      </div>
+      <span class="brand-name">ORACLE</span>
+      <span class="brand-v">V3.0</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#" class="nav-link">Evidence Market</a>
+      <a href="#" class="nav-link">9 Models</a>
+      <a href="#" class="nav-link">Bayesian</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-status" id="navStatus">
+        <div class="status-dot idle"></div>
+        <span id="statusLabel">Ready</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="heroSection">
+    <!-- Canvas sphere -->
+    <canvas id="sphereCanvas"></canvas>
+
+    <!-- Floating model cards around sphere -->
+    <div class="model-tag mt-1" id="mt-director"><span class="mt-flag">🧠</span> Director — DeepSeek V3.2</div>
+    <div class="model-tag mt-2" id="mt-seat1"><span class="mt-flag">💡</span> Seat 1 — Nemotron 120B</div>
+    <div class="model-tag mt-3" id="mt-seat2"><span class="mt-flag">🔮</span> Seat 2 — Kimi-K2</div>
+    <div class="model-tag mt-4" id="mt-seat3"><span class="mt-flag">🎯</span> Seat 3 — Ministral 8B</div>
+    <div class="model-tag mt-5" id="mt-seat4"><span class="mt-flag">📚</span> Seat 4 — Qwen3 80B</div>
+    <div class="model-tag mt-6" id="mt-judge"><span class="mt-flag">⚡</span> Judge — Qwen3-Coder</div>
+
+    <!-- Floating feature cards -->
+    <div class="feat-card fc-left">
+      <div class="fc-name">Bayesian Reasoning</div>
+      <div class="fc-desc">Real-time probability updates via Beta-distributed evidence markets across all 9 models.</div>
+    </div>
+    <div class="feat-card fc-right">
+      <div class="fc-name">Global Model Access</div>
+      <div class="fc-desc">Connect with frontier intelligence worldwide via AWS Bedrock across multiple architectures.</div>
+    </div>
+
+    <!-- Hero text -->
+    <div class="hero-text">
+      <h1 class="hero-title">Multi-Model AI Debate<br/>Without Limits.</h1>
+      <p class="hero-sub">Enter any topic. Watch 9 frontier models investigate, debate,<br/>and reach Bayesian consensus — all in real time.</p>
+      <button class="hero-cta" onclick="scrollToInput()">Start Debating Today</button>
+    </div>
+  </section>
+
+  <!-- ── INPUT SECTION ── -->
+  <section class="input-section" id="inputSection">
+    <div class="input-wrap">
+      <div class="input-label">💬 What should the models debate?</div>
+      <textarea
+        id="queryInput"
+        class="query-textarea"
+        placeholder="e.g. Should open-source frontier AI be restricted by law? Is nuclear energy the best climate solution? What are today's biggest AI news stories?"
+        rows="3"
+      ></textarea>
+      <div class="input-footer">
+        <div class="rounds-selector">
+          <span class="rounds-label">Debate Rounds:</span>
+          <div class="rounds-btns">
+            <button class="round-btn" data-rounds="2">2</button>
+            <button class="round-btn active" data-rounds="5">5</button>
+            <button class="round-btn" data-rounds="10">10</button>
+          </div>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle-wrap">
+          <span class="rounds-label">Engine Mode:</span>
+          <div class="mode-btns" id="modeBtns">
+            <button class="mode-btn active" data-mode="bayesian" title="Bayesian Evidence Market — 9 models form a prediction market">
+              <span>📊</span> Bayesian Market
+            </button>
+            <button class="mode-btn" data-mode="deep_research" title="5-Round Deep Research — Research → Debate → Follow-up cycles">
+              <span>🔬</span> Deep Research
+            </button>
+          </div>
+        </div>
+
+        <button id="startBtn" class="start-btn" onclick="startDebate()">
+          ▶ &nbsp;Start Debate
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DEBATE ARENA ── -->
+  <section class="arena" id="arena" style="display:none;">
+
+    <!-- Bayesian Phase Rail -->
+    <div class="phase-rail" id="phaseRailBayesian">
+      <div class="phase-step" id="ps1"><span class="ps-icon">🧠</span><span class="ps-name">Hypotheses</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps2"><span class="ps-icon">🔍</span><span class="ps-name">Investigate</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps3"><span class="ps-icon">📊</span><span class="ps-name">Market</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps4"><span class="ps-icon">⚖️</span><span class="ps-name">Aggregate</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps5"><span class="ps-icon">🥊</span><span class="ps-name">Debate</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps6"><span class="ps-icon">🧮</span><span class="ps-name">Claims</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps7"><span class="ps-icon">✅</span><span class="ps-name">Verify</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps8"><span class="ps-icon">🏛️</span><span class="ps-name">Council</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step" id="ps9"><span class="ps-icon">⚡</span><span class="ps-name">Synthesis</span></div>
+    </div>
+
+    <!-- Deep Research Phase Rail -->
+    <div class="phase-rail deep-research-rail" id="phaseRailDeepResearch" style="display:none;">
+      <div class="phase-step dr" id="dr1"><span class="ps-icon">🔬</span><span class="ps-name">R1 Research</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step dr" id="dr2"><span class="ps-icon">💬</span><span class="ps-name">R1 Debate</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step dr" id="dr3"><span class="ps-icon">🔁</span><span class="ps-name">R1 Follow-up</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step dr" id="dr4"><span class="ps-icon">🔬</span><span class="ps-name">R2 Research</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step dr" id="dr5"><span class="ps-icon">💬</span><span class="ps-name">R2 Debate</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step dr" id="dr6"><span class="ps-icon">🔁</span><span class="ps-name">R2 Follow-up</span></div>
+      <div class="phase-line"></div>
+      <div class="phase-step dr" id="dr7"><span class="ps-icon">📦</span><span class="ps-name">Handoff</span></div>
+    </div>
+
+    <!-- 3-col grid -->
+    <div class="arena-grid">
+
+      <!-- LOG -->
+      <div class="arena-col">
+        <div class="glass-card log-card">
+          <div class="card-header">
+            <div class="card-title"><span class="live-dot" id="liveDot"></span> Live Stream</div>
+            <button class="mini-btn" onclick="clearLog()">Clear</button>
+          </div>
+          <div class="log-body" id="logBody"></div>
+        </div>
+      </div>
+
+      <!-- AGENTS + CLAIMS + STATS -->
+      <div class="arena-col">
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title">🤖 Agent Activity</div>
+          </div>
+          <div class="agents-grid" id="agentsGrid">
+            <div class="agent-chip" id="ag-director"><span class="ag-icon">🧠</span><div class="ag-info"><div class="ag-name">Director</div><div class="ag-model">DeepSeek V3.2</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-seat1"><span class="ag-icon">💡</span><div class="ag-info"><div class="ag-name">Seat 1</div><div class="ag-model">Nemotron 120B</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-seat2"><span class="ag-icon">🔮</span><div class="ag-info"><div class="ag-name">Seat 2</div><div class="ag-model">Kimi-K2</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-seat3"><span class="ag-icon">🎯</span><div class="ag-info"><div class="ag-name">Seat 3</div><div class="ag-model">Ministral 8B</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-seat4"><span class="ag-icon">📚</span><div class="ag-info"><div class="ag-name">Seat 4</div><div class="ag-model">Qwen3 80B</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-verifier_a"><span class="ag-icon">🔬</span><div class="ag-info"><div class="ag-name">Verifier A</div><div class="ag-model">GLM-5</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-verifier_b"><span class="ag-icon">⚖️</span><div class="ag-info"><div class="ag-name">Verifier B</div><div class="ag-model">Mistral 675B</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-council"><span class="ag-icon">🏛️</span><div class="ag-info"><div class="ag-name">Council</div><div class="ag-model">MiniMax M2.5</div></div><span class="ag-status idle">idle</span></div>
+            <div class="agent-chip" id="ag-judge"><span class="ag-icon">⚡</span><div class="ag-info"><div class="ag-name">Judge</div><div class="ag-model">Qwen3-Coder</div></div><span class="ag-status idle">idle</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card" id="claimsCard" style="display:none;">
+          <div class="card-header"><div class="card-title">🧮 Bayesian Claims</div></div>
+          <div id="claimsList"></div>
+        </div>
+
+        <!-- Deep Research Confidence Panel (only for deep_research mode) -->
+        <div class="glass-card" id="drConfidenceCard" style="display:none;">
+          <div class="card-header"><div class="card-title">🎯 Confidence Assessment</div></div>
+          <div id="drConfidenceList"></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header"><div class="card-title">💰 Session Stats</div></div>
+          <div class="stats-row">
+            <div class="stat-box"><div class="stat-val" id="statCost">$0.00000</div><div class="stat-label">Total Cost</div></div>
+            <div class="stat-box"><div class="stat-val" id="statTime">0s</div><div class="stat-label">Total Time</div></div>
+            <div class="stat-box"><div class="stat-val" id="statPhase">—</div><div class="stat-label">Phase</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESEARCH REPORT -->
+      <div class="arena-col report-col" id="reportCol">
+        <div class="glass-card report-card" id="reportCard">
+          <div class="card-header report-header">
+            <div class="card-title" style="color:#fff;">📄 Research Report</div>
+            <div style="display:flex;gap:6px;">
+              <button id="copyReportBtn" class="mini-btn-light" onclick="copyReport()" title="Copy">⎘ Copy</button>
+              <button class="mini-btn-light" onclick="toggleReportExpand()" title="Expand">⛶</button>
+            </div>
+          </div>
+          <div class="report-waiting" id="reportWaiting">
+            <div class="report-spinner"></div>
+            <p>Awaiting synthesis…</p>
+            <p class="report-hint">Full report appears after Phase 9</p>
+          </div>
+          <div class="report-body" id="reportBody" style="display:none;"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
